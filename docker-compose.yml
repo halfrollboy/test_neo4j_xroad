@@ -1,0 +1,13 @@
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: xroad_graph_neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      # Default credentials for local dev. Change in production.
+      - NEO4J_AUTH=${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-please_change}
+      - NEO4J_server_memory_pagecache_size=512M
+      - NEO4J_server_memory_heap_initial__size=512M
+      - NEO4J_server_memory_heap_max__size=512M
